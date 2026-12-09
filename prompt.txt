@@ -1,0 +1,123 @@
+Actúa como desarrollador full-stack senior. Crea una app web
+mobile-first para registrar mis rutinas de gimnasio.
+
+STACK
+- Next.js (última versión estable, App Router), TypeScript estricto
+- Supabase (Auth, Postgres, Row Level Security)
+- Tailwind CSS, Zod, Recharts y next-themes
+
+FUNCIONALIDADES
+1. Registro de usuarios: pantalla "Crear cuenta" con nombre,
+   email, contraseña y confirmación de contraseña. Cualquier
+   persona puede registrarse. Confirmación por email, mensajes
+   de error claros y creación automática de su perfil.
+2. Login: inicio y cierre de sesión, recuperación de contraseña
+   y enlace a "Crear cuenta". Rutas privadas protegidas.
+3. Mantenedor de ejercicios: crear, listar, editar y archivar.
+   Campos: nombre, grupo muscular, series y repeticiones objetivo.
+4. Rutinas: agrupar ejercicios por día de entrenamiento.
+5. Registro de entrenamiento: por cada serie, repeticiones y
+   peso (kg). Soportar dropsets (bajadas asociadas a una serie).
+   Permitir editar y borrar.
+6. Semana actual: vista de lunes a domingo (America/Santiago)
+   con lo planificado y lo realizado.
+7. Progreso: gráfico semanal por ejercicio, con peso máximo y
+   volumen total (peso x repeticiones).
+8. Detalle de ejercicio: historial, última marca y récord.
+
+ARQUITECTURA
+- Principios SOLID y organización por dominio
+  (auth, exercises, routines, workouts, progress).
+- Separar UI, lógica de negocio y acceso a datos. La lógica
+  depende de interfaces, no directamente de Supabase.
+- Server Components por defecto; Client Components solo si
+  hay interacción.
+- Si están disponibles, usa las skills
+  screaming-architecture-nextjs y react-patterns-nextjs.
+
+DATOS Y SEGURIDAD
+- Migraciones SQL versionadas.
+- RLS en todas las tablas: cada usuario ve solo sus datos.
+- Validar entradas en el servidor.
+- Secretos en variables de entorno; incluir .env.example.
+
+DISEÑO
+- Mobile first (base 360-430 px), adaptable a escritorio.
+- Navegación inferior: Hoy, Semana, Ejercicios y Progreso.
+- Pensado para usar en el gimnasio: botones de al menos 44 px,
+  teclado numérico, botones +/- para peso y repeticiones, y
+  opción de repetir la serie anterior.
+
+ESTILO UNDERGROUND
+- Estética de gimnasio de subterráneo: cruda, industrial y de
+  fanzine.
+- Títulos en tipografía condensada, pesada y en mayúsculas
+  (ej. Anton o Bebas Neue); texto en una sans legible.
+- Bordes marcados, esquinas rectas, sombras duras, texturas
+  sutiles de concreto o grano, y detalles tipo stencil.
+- Sin degradados suaves ni apariencia corporativa.
+
+TEMAS LIGHT Y DARK
+- Dark (principal): fondo #0D0D0D, texto #F2F2F2,
+  acento verde ácido #C6FF00.
+- Light: fondo hueso #EDEAE0, texto #111111, acento rojo
+  #C81E1E.
+- Selector claro / oscuro / sistema, que recuerde la elección
+  y no parpadee al cargar.
+- Colores definidos como tokens semánticos en un solo lugar;
+  los componentes no usan colores fijos.
+- Contraste mínimo WCAG AA, también en los gráficos.
+
+COMPONENTES
+- Componentes base reutilizables (Button, Input, Card, Chart),
+  con variantes extensibles sin modificar su lógica interna.
+
+FORMA DE TRABAJO
+- Primero muéstrame el plan, el modelo de datos y la estructura
+  de carpetas. Espera mi aprobación antes de programar.
+- Después crea una página de muestra con el estilo en ambos
+  temas y espera mi aprobación.
+- Luego avanza por fases: registro y login, ejercicios,
+  rutinas, registro de entrenamiento, semana actual, progreso
+  y detalle de ejercicio.
+- Al cerrar cada fase, ejecuta lint, typecheck y tests, y dime
+  cómo probarla.
+- Consulta la documentación vigente de Next.js y Supabase.
+- Interfaz en español.
+
+
+1. Add MCP server
+Add the MCP server to your project config using the command line.
+Code:
+File: Code
+```
+claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp?project_ref=mwyfshhavnljuwtqrcci&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks"
+```
+
+2. Authenticate
+After configuring the MCP server, you need to authenticate. Run this in a regular terminal, not an IDE extension.
+Details:
+Select the supabase server, then Authenticate to begin the flow.
+Code:
+File: Code
+```
+claude /mcp
+```
+
+3. Install Agent Skills (optional)
+Agent Skills give AI coding tools ready-made instructions, scripts, and resources for working with Supabase more accurately and efficiently.
+Code:
+File: Code
+```
+npx skills add supabase/agent-skills
+```
+
+
+1. En la ruta /hoy/sesion/ el titulo de cada ejericio debe tener el color del grupo muscular al que pertenece. Por ejemplo, si el grupo muscular es "Pecho", el título del ejercicio debe ser de color rojo, si es "Espalda" debe ser azul, etc. Los colores deben definirse como tokens semánticos en un solo lugar para mantener la consistencia en toda la aplicación.
+2. Quita el boton "Repetir Anterior" de la vista de registro de entrenamiento.
+3. En el texto "Última vez": quiero que me diga la serie, repeticiones y peso de la última vez que se realizó ese ejercicio
+Por ejemplo: 
+"Última vez: 1ra serie: 10 x 50 kg".
+"2da serie: 9 x 50 kg".
+"3ra serie: 8 x 50 kg".
+4. Cuando le doy a guardar Serie y me muestra el detalle de la serie, el boton DROPSET debes quitarlo, darle más enfasis visual a las series y repeticiones guardadas y pedir confirmacion cuando le doy al boton "Borrar"
