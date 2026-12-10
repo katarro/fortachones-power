@@ -91,6 +91,8 @@ async function toggleArchived(
   if (!result.ok) return { status: "error", message: result.error.message };
 
   revalidatePath(LIST_PATH);
+  // El detalle muestra la marca de archivado y la accion contraria.
+  revalidatePath("/ejercicios/[id]", "page");
   return { status: "success" };
 }
 

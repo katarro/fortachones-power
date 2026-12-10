@@ -29,13 +29,24 @@ export function ExerciseList({ exercises, archived }: { exercises: Exercise[]; a
           <Card>
             <CardBody className="flex flex-col gap-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-display text-2xl uppercase">{exercise.name}</h2>
+                <h2 className="font-display text-2xl uppercase">
+                  <Link href={`/ejercicios/${exercise.id}`} className="underline-offset-4 hover:underline">
+                    {exercise.name}
+                  </Link>
+                </h2>
                 <Badge tone={archived ? "neutral" : "accent"}>{muscleGroupLabel(exercise.muscleGroup)}</Badge>
               </div>
               <p className="tabular-nums text-muted-fg">
                 {exercise.targetSets} series × {repsLabel(exercise)} reps
               </p>
               <div className="flex flex-wrap items-start gap-3">
+                <Link
+                  href={`/ejercicios/${exercise.id}`}
+                  className={buttonVariants({ variant: "secondary" })}
+                  aria-label={`Ver detalle de ${exercise.name}`}
+                >
+                  Detalle
+                </Link>
                 <Link
                   href={`/ejercicios/${exercise.id}/editar`}
                   className={buttonVariants({ variant: "secondary" })}

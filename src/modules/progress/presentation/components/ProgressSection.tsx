@@ -54,6 +54,13 @@ export async function ProgressSection({ rawExercise, rawRange }: { rawExercise?:
               Mejor peso: {kg(best)} · Volumen total: {kg(total)} · Semanas con registros: {withData.length} de {range}
             </p>
           )}
+          <Link
+            href={`/ejercicios/${selected.id}`}
+            className={buttonVariants({ variant: "secondary", className: "self-start" })}
+            aria-label={`Ver detalle de ${selected.name}`}
+          >
+            Ver detalle
+          </Link>
         </CardBody>
       </Card>
 

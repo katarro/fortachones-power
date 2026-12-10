@@ -31,6 +31,11 @@ export interface RestTimerControllerDeps {
   scheduler: Scheduler;
   /** Frecuencia de refresco de la pantalla. La exactitud NO depende de ella (se usa endAt). */
   tickMs?: number;
+  /**
+   * true si la pantalla esta visible. En segundo plano la alarma de la pagina NO se oye ni vibra,
+   * asi que al terminar alli NO se cancela el aviso push del servidor (es el que avisa).
+   */
+  isForeground?: () => boolean;
 }
 
 const REMOTE_WARNING =
@@ -135,7 +140,10 @@ export class RestTimerController {
     const previous = this.state;
     const next = reconcile(previous, now);
     const justFinished = previous.status === "running" && next.status === "finished";
-    if (justFinished) this.cancelRemote(); // antes de reemplazar el estado: aun conoce timerId
+    // Solo cancela el push si el usuario esta mirando la app (la alarma local si se oye).
+    // En segundo plano el push es el unico aviso fiable: dejarlo salir.
+    // Se cancela antes de reemplazar el estado: aun conoce timerId.
+    if (justFinished && (this.deps.isForeground?.() ?? true)) this.cancelRemote();
     this.state = next;
 
     if (this.state.status === "finished" && !this.state.ringed) {

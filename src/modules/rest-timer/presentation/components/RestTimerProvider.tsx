@@ -30,6 +30,7 @@ function createBrowserController() {
     alarm: new WebAudioAlarm(),
     awake: new WakeLockScreenAwake(),
     scheduler: browserScheduler,
+    isForeground: () => typeof document === "undefined" || document.visibilityState === "visible",
     remote: {
       start: async (input) => {
         const res = await startRestTimerAction(input);

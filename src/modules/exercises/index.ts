@@ -4,3 +4,4 @@ export { EditExerciseSection } from "./presentation/components/EditExerciseSecti
 export { muscleGroupLabel } from "./domain/MuscleGroup";
 export type { MuscleGroup } from "./domain/MuscleGroup";
 export type { Exercise } from "./domain/Exercise";
+export { ExerciseStatusButton } from "./presentation/components/ExerciseStatusButton";
