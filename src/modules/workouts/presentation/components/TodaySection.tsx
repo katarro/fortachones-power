@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { ListSkeleton } from "@/shared/ui/Skeleton";
 import { PushPermissionCard } from "@/modules/push";
 import { RestSecondsSettings } from "@/modules/rest-timer";
 import { formatDayLabel } from "@/shared/lib/dates/santiago";
@@ -125,7 +126,7 @@ export async function TodaySection() {
         <Card variant="flat">
           <CardBody className="flex flex-col gap-3">
             <h3 className="font-display text-xl uppercase">Tiempo de descanso</h3>
-            <Suspense fallback={<p aria-busy="true">Cargando…</p>}>
+            <Suspense fallback={<ListSkeleton rows={2} />}>
               <RestSecondsSettings />
             </Suspense>
           </CardBody>

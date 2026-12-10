@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ListSkeleton } from "@/shared/ui/Skeleton";
 import { PushPermissionCard } from "@/modules/push";
 import { RestTimerSection } from "@/modules/rest-timer";
 import { formatDayLabel } from "@/shared/lib/dates/santiago";
@@ -41,7 +42,7 @@ export async function SessionSection({ id }: { id: string }) {
           <h2 id="descanso" className="sr-only">
             Cronómetro de descanso
           </h2>
-          <Suspense fallback={<p aria-busy="true">Cargando…</p>}>
+          <Suspense fallback={<ListSkeleton rows={2} />}>
             <RestTimerSection sessionId={session.id} />
           </Suspense>
           <PushPermissionCard hideWhenActive />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { FormSkeleton } from "@/shared/ui/Skeleton";
 import { EditRoutineSection } from "@/modules/routines";
 import { buttonVariants } from "@/shared/ui/Button";
 
@@ -10,7 +11,7 @@ export default function EditarRutinaPage({ params }: PageProps<"/rutinas/[id]/ed
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-5xl">Editar rutina</h1>
-      <Suspense fallback={<p aria-busy="true">Cargando…</p>}>
+      <Suspense fallback={<FormSkeleton />}>
         <EditWithParams params={params} />
       </Suspense>
       <Link href="/rutinas" className={buttonVariants({ variant: "secondary", size: "lg", fullWidth: true })}>

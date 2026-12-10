@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { FormSkeleton } from "@/shared/ui/Skeleton";
 import { AuthCard, SignInForm } from "@/modules/auth";
 import { sanitizeNext } from "@/modules/auth/domain/redirect";
 import { FieldError } from "@/shared/ui/FieldError";
@@ -10,7 +11,7 @@ export default function EntrarPage({ searchParams }: PageProps<"/entrar">) {
   return (
     <AuthCard title="Entrar" description="Retoma tu entrenamiento.">
       {/* searchParams se lee en runtime: va dentro de Suspense (Cache Components). */}
-      <Suspense fallback={<div className="min-h-64" aria-busy="true" />}>
+      <Suspense fallback={<FormSkeleton fields={2} />}>
         <SignInWithParams searchParams={searchParams} />
       </Suspense>
     </AuthCard>

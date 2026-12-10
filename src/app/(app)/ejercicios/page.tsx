@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { ListSkeleton } from "@/shared/ui/Skeleton";
 import { ExerciseListSection } from "@/modules/exercises";
 import { buttonVariants } from "@/shared/ui/Button";
 
@@ -17,7 +18,7 @@ export default function EjerciciosPage({ searchParams }: PageProps<"/ejercicios"
         Mis rutinas
       </Link>
       {/* Sesion y searchParams son de runtime: dentro de Suspense (Cache Components). */}
-      <Suspense fallback={<p aria-busy="true">Cargando…</p>}>
+      <Suspense fallback={<ListSkeleton />}>
         <ListWithFilter searchParams={searchParams} />
       </Suspense>
     </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { ListSkeleton } from "@/shared/ui/Skeleton";
 import { getDisplayName, requireUser, SignOutButton } from "@/modules/auth";
 import { TodaySection } from "@/modules/workouts";
 import { buttonVariants } from "@/shared/ui/Button";
@@ -13,7 +14,7 @@ export default function HoyPage() {
     <div className="flex flex-col gap-6">
       <h1 className="text-5xl">Hoy</h1>
       {/* Sesion y reloj son de runtime: dentro de Suspense (Cache Components). */}
-      <Suspense fallback={<p aria-busy="true">Cargando…</p>}>
+      <Suspense fallback={<ListSkeleton />}>
         <TodaySection />
       </Suspense>
       <Link href="/rutinas" className={buttonVariants({ variant: "secondary", size: "lg", fullWidth: true })}>
